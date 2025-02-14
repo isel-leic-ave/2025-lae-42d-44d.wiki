@@ -1,6 +1,7 @@
 # Bibliography
 
 * [The Managed Runtime Environment: Diving into the JVM with Kotlin, 1st Edition](https://leanpub.com/kotlinonjvm), Miguel Gamboa, Publisher Leanpub, ISBN: 978-989-33-6322-5
+  * Videos: https://www.youtube.com/playlist?list=PLOswEAwp5ehMeYXbv6RiDxVMoZ3ji1hvA
 
 <a href="https://leanpub.com/kotlinonjvm">
 <img width="150" src="https://i1.rgstatic.net/publication/382975738_The_Managed_Runtime_Environment_Diving_into_the_JVM_with_Kotlin/links/66b5fdc28f7e1236bc486375/largepreview.png">
