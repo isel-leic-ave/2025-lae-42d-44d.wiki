@@ -1,5 +1,3 @@
-# Languages and Managed Runtimes 2024 Summer
-
 * [Slack](https://isel-leic-lae.slack.com) - Use your ISEL email address (e.g. a87956@alunos.isel.pt) and join the channel of your classroom (e.g. #2025-leic-42d-gamboa)
 * [Lessons](lessons)
 * [Evaluation _em português_](evaluation)
