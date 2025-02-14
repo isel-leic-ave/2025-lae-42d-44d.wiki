@@ -41,3 +41,8 @@ project are to be completed in **groups of 3 students**.
 | 13     | mai. 19, 2025 | Chapter 8: GC and Cleanup Actions            |               |
 | 14     | mai. 26, 2025 | Group DISCUSSIONS                                   | [jdbcRepo - 3](https://github.com/isel-leic-ave/jdbcRepo)   |
 | 15     | jun. 2, 2025  | Group DISCUSSIONS                                   |               |
+
+
+<a href="https://leanpub.com/kotlinonjvm">
+<img width="150" src="https://i1.rgstatic.net/publication/382975738_The_Managed_Runtime_Environment_Diving_into_the_JVM_with_Kotlin/links/66b5fdc28f7e1236bc486375/largepreview.png">
+</a>
