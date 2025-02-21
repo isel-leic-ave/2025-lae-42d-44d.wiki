@@ -1,10 +1,10 @@
 **Lessons:**
-* _17-02-2024_ - [Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node](#aula-01)
-* _21-02-2024_ - [Lesson 02 - Class Loader, Classpath and Interoperability](#aula-02)
+* _17-02-2025_ - [Lesson 01 - Introduction and Modern VMs; Class Loader](#lesson-01)
+* _21-02-2025_ - [Lesson 02 - Reflect Intro](#lesson-02)
 
 ***
 
-## <a name="aula-01">Lesson 01 - Introduction and Modern VMs, e.g. JVM, Node</a>
+## <a name="lesson-01">Lesson 01 - Introduction and Modern VMs; Class Loader</a>
 
 * Bibliography and Lecturing methodology: github and slack.
 * Tools: `javac`, `javap`, `kotlinc`, JDK 21 and `gradle`.
@@ -33,3 +33,21 @@
 * Delayed Loading
 * Just-in-time Compiler
 
+## <a name="lesson-02">Lesson 02 - Reflect Intro</a>
+
+* **Reflection**  _object oriented_ API for _metadata_
+* **Reflection** `--->` _metadata_ `--->` **Type System**
+* **Type System**: _types have members_
+* **Kotlin Reflection API**: `KClass` `----->*` `KCallable`
+  * An instance of `KClass` may represent a **type** in Kotlin.
+  * An instance of `KCallable` may represent a **member** in Kotlin.
+* `KCallable` base type of `KFunction` and `KProperty`
+* `KProperty` and `KMutableProperty`
+* `KCallable` `----->*` `KParameter`
+* `KFunction` properties: `name`, `type`, `parameters` and `instanceParameter`.
+* `KParameter` property `kind`: `INSTANCE` versus `EXTENSION_RECEIVER`
+* `KParameter` property `isOptional`
+* `KClass`::`createInstance()`
+* `KFunction`::`call()`
+
+<a href="http://yuml.me/isel/preview/kotlin-reflect"><img src="https://yuml.me/isel/kotlin-reflect.svg"></a>
