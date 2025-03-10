@@ -3,7 +3,9 @@
 * _21-02-2025_ - [Lesson 02 - Reflect Intro in Kotlin](#lesson-02)
 * _24-02-2025_ - [Lesson 03 - Reflect in Java; e.g. Logger](#lesson-03)
 * _24-02-2025_ - [Lesson 04 - Reflect; Annotations; e.g. Object Mapper](#lesson-04)
-* _28-02-2025_ - [Lesson 05 - Lab - Trab 0 - jsonoy](#lesson-05)
+* _28-02-2025_ - Lesson 05 - Trab 0 - jsonoy - Lab 01
+* _28-02-2025_ - Lesson 06 - Trab 0 - jsonoy - Lab 02
+* _28-02-2025_ - Lesson 07 - Trab 0 - jsonoy - Lab 03
 
 ***
 
