@@ -1,11 +1,13 @@
 **Lessons:**
-* _17-02-2025_ - [Lesson 01 - Introduction and Modern VMs; Class Loader](#lesson-01)
-* _21-02-2025_ - [Lesson 02 - Reflect Intro in Kotlin](#lesson-02)
-* _24-02-2025_ - [Lesson 03 - Reflect in Java; e.g. Logger](#lesson-03)
-* _24-02-2025_ - [Lesson 04 - Reflect; Annotations; e.g. Object Mapper](#lesson-04)
+* _17-02-2025_ - [Lesson 01 - Chapter 1 - Introduction and Modern VMs; Class Loader](#lesson-01)
+* _21-02-2025_ - [Lesson 02 - Chapter 3.1 - Reflect Intro in Kotlin](#lesson-02)
+* _24-02-2025_ - [Lesson 03 - Chapter 3.2 - Reflect in Java; e.g. Logger ](#lesson-03)
+* _24-02-2025_ - [Lesson 04 - Chapter 3.3 and 3.4 - Reflect; Annotations; e.g. Object Mapper](#lesson-04)
 * _28-02-2025_ - Lesson 05 - Trab 0 - jsonoy - Lab 01
 * _28-02-2025_ - Lesson 06 - Trab 0 - jsonoy - Lab 02
 * _28-02-2025_ - Lesson 07 - Trab 0 - jsonoy - Lab 03
+* _10-03-2025_ - [Lesson 08 - Chapter 4 - Performance testing and Microbenchmarking](#lesson-08)
+* _10-03-2025_ - [Lesson 09 - Chapter 3.3 - Minimizing Reflection Usage](#lesson-09)
 
 ***
 
@@ -94,3 +96,29 @@ public interface org.junit.Test extends java.lang.annotation.Annotation{...}
 
 
 
+## <a name="lesson-08">Lesson 08 - Chapter 4 - Performance testing and Microbenchmarking</a>
+
+* Benchmark - assess the relative performance
+* Benchmark **!=** Unit Tests
+* A naif approach - direct measurement, e.g.
+  * `measureTimeMillis {  System.out.log(Rectangle(...)) }.also { dur -> println("Logging rectangle takes $dur ms"); }`
+* Some Problems: 
+  1. IDE (e.g. InteliJ) may induce other overheads.
+  1. Mixing domain instantiation (i.e. `Rectangle`) with operation execution `log()`.
+  1. First execution includes Jitter overhead and misses optimizations.
+  1. IO may be orders of magnitude slower than `log` operation itself
+  1. Milliseconds could not be accurate  enough.
+  1. `System.currentTimeMillis()` includes a System call with implicit overhead.
+  1. Garbage Collector may degrade performance  
+  1. Absolute performance analysis Leads to bias
+* Minimize side effects: 
+  1. Avoid extra tools such as IDE (e.g. InteliJ), gradle, or other => run directly on VM (e.g. `java`)
+  1. Remove domain instantiation from operation measurement 
+  1. Include **warm-up** => Optimizations may improve performance 
+  1. **Avoid IO** => Mocking IO 
+  1. Measure the total execution of several iterations rather than several measurements of single executions.
+  1. _same as 6._
+  1. Run several iterations and discard most divergent results.
+  1. **Baseline** => Use a reference comparison to estimate how much we can improve performance.
+
+  
