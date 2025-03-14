@@ -159,5 +159,18 @@ Bench baseline toPerson() takes                ~5 nanos
      **does not require** a  parameterless constructor
   1. The source and destination properties may have **different types** when
      they are of domain class types.
+* `KCallable`:
+  * `call(vargars)` - arguments should be passed in the same order as the formal parameters
+  of the function.
+  * `callBy(Map<KParameter, Any?>)` - the positional order of the arguments is determined by
+  the information of each `KParameter`.
+***
+* To directly reference a `KType`, we use the `typeOf` function:
+  * e.g. `func.returnType != typeOf<Unit>()`
+* `KType` holds information about nullability and type arguments.
+* `KType` properties: `isMarkedNullable`, `arguments`, and `classifier`.
+  * `arguments` provide information about the type arguments (i.e. `List<KType>`)
+  * `classifier` provides a reference to the associated class (i.e. `KClassifier`).
+     * `KClassifier` is the base type of `KClass`
 
   
