@@ -8,6 +8,7 @@
 * _28-02-2025_ - Lesson 07 - Trab 0 - jsonoy - Lab 03
 * _10-03-2025_ - [Lesson 08 - Chapter 4 - Performance testing and Microbenchmarking](#lesson-08)
 * _10-03-2025_ - [Lesson 09 - Chapter 3.3 - Minimizing Reflection Usage](#lesson-09)
+* _14-03-2025_ - [Lesson 10 - Chapter 3.5 - Reflection of generic types](#lesson-10)
 
 ***
 
@@ -120,5 +121,43 @@ public interface org.junit.Test extends java.lang.annotation.Annotation{...}
   1. _same as 6._
   1. Run several iterations and discard most divergent results.
   1. **Baseline** => Use a reference comparison to estimate how much we can improve performance.
+***
+* Comparing performance between a:
+  1. Reflection-based `mem.log(Rectangle(...))` 
+  1. Baseline ad-hoc `rect.log(mem)`
+* Reflection-based approach experiences a **slowdown of around 5x**:
+```
+Bench Log via Reflect takes  ~300 nanos
+Bench Log via baseline takes  ~60 nanos
+```
+
+## <a name="lesson-09">Lesson 09 - Chapter 3.3 - Minimizing Reflection Usage</a>
+
+* Comparing performance between a:
+  1. Reflection-based `dto.mapTo(Person::class)` 
+  1. Baseline ad-hoc `dto.toPerson()`
+* Reflection-based approach experiences a **slowdown of around 140x**:
+```
+Bench Reflect mapTo(Person::class) takes  ~700 nanos
+Bench baseline toPerson() takes             ~5 nanos
+```
+* New `NaiveMapper` that stores information about matching **KProperty** instances.
+* Approach: **Look once** for matching properties (1.) and **use many** times copying values (2.):
+  1. `val props: Map<KProperty<*>, KMutableProperty<*>?>`
+  2. `props.forEach({ (from, to) -> to?.setter?.call(target, from.call(src)) })`
+* Comparing performance **improves slowdown of Reflection-based to 34x**:
+```
+Bench Reflect mapTo(Person::class) takes     ~700 nanos
+Bench Reflect NaiveMapper.mapFrom(dto) takes ~170 nanos
+Bench baseline toPerson() takes                ~5 nanos
+```
+
+## <a name="lesson-10">Lesson 10 - Chapter 3.5 - Reflection of generic types</a>
+
+* Enhance `NaiveMapper`:
+  1. The destination properties **can be immutable** and the destination type
+     **does not require** a  parameterless constructor
+  1. The source and destination properties may have **different types** when
+     they are of domain class types.
 
   
