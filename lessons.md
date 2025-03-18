@@ -9,6 +9,9 @@
 * _10-03-2025_ - [Lesson 08 - Chapter 4 - Performance testing and Microbenchmarking](#lesson-08)
 * _10-03-2025_ - [Lesson 09 - Chapter 3.3 - Minimizing Reflection Usage](#lesson-09)
 * _14-03-2025_ - [Lesson 10 - Chapter 3.5 - Reflection of generic types](#lesson-10)
+* _18-03-2025_ - [Lesson 11 - Enhance mapFrom(); JMH framework;](#lesson-11)
+* _18-03-2025_ - [Lesson 12 - Chapter 2.1 - Java Type System](#lesson-12)
+
 
 ***
 
@@ -173,4 +176,57 @@ Bench baseline toPerson() takes                ~5 nanos
   * `classifier` provides a reference to the associated class (i.e. `KClassifier`).
      * `KClassifier` is the base type of `KClass`
 
-  
+
+## <a name="lesson-11">Lesson 11 - Enhance mapFrom(); JMH framework;</a>
+
+* Enhance `mapFrom()` to suppress the overhead of type checking:
+  * i.e. `if (srcProp.returnType != ctorParam.type) { ... }`
+* Check types on mapper initialization and manage 2 different versions of a **property mapper functions** (i.e. `(Any?) -> Any?)`):
+  1. If same type - `{ propValue -> propValue }` (identity function)
+  2. For different types - `{ propValue ->  propertyMapper.mapFrom(propValue) }`
+* Store the **property mapper function** (i.e. `(Any?) -> Any?)`) in the `props` data structure:
+  * `props: List<PropInfo>`
+  * `class PropInfo(val srcProp: KProperty<*>, val ctorProp: KParameter, val mapPropValue: (Any?) -> Any?)`
+* Enhanced `mapFrom`:
+```kotlin
+fun mapFrom(src: T): R = props
+        .associate { (srcProp, ctorParam, mapPropValue) ->
+            val propValue = srcProp.call(src)
+            ctorParam to mapPropValue(propValue)
+        }
+        .let { params: Map<KParameter, Any?> ->
+            constructor.callBy(params)
+        }
+```
+***
+* JMH - Java Microbenchmark Harness.
+* Benchmark tests annotated with `@Benchmark`.
+* [JMH Gradle Plugin](https://github.com/melix/jmh-gradle-plugin)
+* `gradlew jmhJar`
+* `java -jar <path to JAR> -f 1 -wi 4 -i 4 -w 2 -r 2 -tu ms`:
+  * `-f` - forks
+  * `-wi` - warm-up iterations
+  * `-i` - iterations
+  * `-w` - each warm-up iteration duration
+  * `-r` - each iteration duration
+  * `-tu` - time unit
+
+## <a name="lesson-12">Lesson 12 - Chapter 2.1 - Java Type System</a>
+
+* _Type System_ - Set of **rules** and principles that specify how types are **defined** and **behave**.
+* Two kinds of types: **Primitive** and **Reference** types.
+* Classes have **Members**
+* **Members** may be: _Fields_ or _Methods_.
+* There are **NO properties** in Java Type System.
+* Using `javap -p StudentPerson.class` to inspect **metadata**
+* The **fully qualified name** of a class includes its _package name_.
+* **Constructor** is a method with the name `<init>` returning void.
+***
+* Member access syntax: `Receiver.Member`.
+* The **Receiver** is the target of the member access and it is a **Type** (for static members) or an **Object** (for non-static/instance members).
+* JOL - _Java Object Layout_:
+  * `java -cp .;jol-cli-0.17-full.jar org.openjdk.jol.Main estimates <classqualifiedname>`
+  * (linux replace `;` by `:` on `-cp` (_classpath_))
+* **Object header** = **mark word** (used for hash, locks, GC, etc) + **class word** (class-specific metadata).
+* Fields alignment, reorder and padding gap.
+
