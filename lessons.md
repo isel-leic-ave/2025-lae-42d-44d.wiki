@@ -11,7 +11,7 @@
 * _14-03-2025_ - [Lesson 10 - Chapter 3.5 - Reflection of generic types](#lesson-10)
 * _18-03-2025_ - [Lesson 11 - Enhance mapFrom(); JMH framework;](#lesson-11)
 * _18-03-2025_ - [Lesson 12 - Chapter 2.1 - Java Type System](#lesson-12)
-
+* _21-03-2025_ - [Lesson 13 - Chapter 2.2, 2.3, 2.5 - Abstract and Base Types; Anonymous classes; Function Types](#lesson-13)
 
 ***
 
@@ -218,7 +218,7 @@ fun mapFrom(src: T): R = props
 * Classes have **Members**
 * **Members** may be: _Fields_ or _Methods_.
 * There are **NO properties** in Java Type System.
-* Using `javap -p StudentPerson.class` to inspect **metadata**
+* Using `javap -p Rectangle.class` to inspect **metadata**
 * The **fully qualified name** of a class includes its _package name_.
 * **Constructor** is a method with the name `<init>` returning void.
 ***
@@ -230,3 +230,9 @@ fun mapFrom(src: T): R = props
 * **Object header** = **mark word** (used for hash, locks, GC, etc) + **class word** (class-specific metadata).
 * Fields alignment, reorder and padding gap.
 
+## <a name="lesson-13">Lesson 13 - Chapter 2.2, 2.3, 2.5 - Abstract and Base Types; Anonymous classes; Function Types</a>
+
+* Nested Types
+* Abstract and Base Types
+* Anonymous classes
+* Function Types
