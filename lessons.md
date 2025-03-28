@@ -12,6 +12,9 @@
 * _18-03-2025_ - [Lesson 11 - Enhance mapFrom(); JMH framework;](#lesson-11)
 * _18-03-2025_ - [Lesson 12 - Chapter 2.1 - Java Type System](#lesson-12)
 * _21-03-2025_ - [Lesson 13 - Chapter 2.2, 2.3, 2.5 - Abstract and Base Types; Anonymous classes; Function Types](#lesson-13)
+* _24-03-2025_ - [Lesson 14 - Object declarations (Chap 2.4.2); Boxing and Unboxing (Chap 2.1.4)](#lesson-14)
+* _28-03-2025_ - Lesson 15 - Trab 1 - jdbcRepo - Lab 04
+* _28-03-2025_ - Lesson 16 - Trab 1 - jdbcRepo - Lab 05
 
 ***
 
@@ -236,3 +239,35 @@ fun mapFrom(src: T): R = props
 * Abstract and Base Types
 * Anonymous classes
 * Function Types
+
+## <a name="lesson-14">Lesson 14 - Object declarations (Chap 2.4.2); Boxing and Unboxing (Chap 2.1.4)</a>
+
+* Singleton design pattern
+* `object` keyword:
+  * private constructor
+  * Singleton instance in static INSTANCE field;
+* Static initializer: initializes static fields (i.e. `<cinit>()`)
+* **companion object** -  specific type of object declaration associated with its owner class.
+***
+* **Boxing and Unboxing**.
+* Categories of Types: 
+  * **Value Types** (e.g. Primitive types, e.g. Java `int`, `long`, `double`,...)
+  * **Reference Types** (e.g. `class`, `interface`,...)
+* Values \<_versus_\> Objects (in Heap);
+* Primitive `<versus>` Reference types
+* `int`, `long`, `double`, ... `<versus>` `Integer`, `Long`, `Double`, ...
+* [_Autoboxing_](https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html) is the automatic conversion that the Java compiler makes between the primitive types and their corresponding object wrapper classes.
+* _unboxing_ - converting an object of a wrapper type (e.g. `Integer`) to its corresponding primitive (`int`) value is called .
+* Primitive `<->` Reference: _boxing_ or _unboxing_:
+  * There is no specific JVM bytecode for these conversions.
+  * Supported in JVM through auxiliary functions (i.e. `valueOf()` and `<type>Value()`)
+    of _Wrapper_ classes.
+* Primitive Type `->` Reference: _boxing_ through `<Wrapper Type>.valueOf(primitive)`
+  * e.g. `fun boxing(nr: Int) : Any { return nr }`
+* Reference Type `->` Primitive: _unboxing_ through `<Wrapper>.<primitive>Value()`
+  * e.g. `fun unboxing(nr: Int?) : Int { return nr ?: throw Exception("Null not supported for primitive Int!") }`
+***
+|Types|Java|Kotlin|
+|----|----|---|
+|Value|`int`, `long`, `double`, ...| `Int`, `Long`, `Double`, ...|
+|Reference|`Integer`, `Long`, `Double`, ...| `Int?`, `Long?`, `Double?`, ...|
