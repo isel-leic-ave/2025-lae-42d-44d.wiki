@@ -278,6 +278,12 @@ fun mapFrom(src: T): R = props
 * Names **collision** and Member access ambiguity
 * Methods call **resolution**: Fields, Methods, and Virtual Methods.
 * **Override**.
+
+|Methods|Kotlin|Java|
+|--|--|--|
+|**Static** Dispatch <br> i.e. _type of the receiver_ | - | `final` <br> `static` |
+|**Dynamic** Dispatch <br> i.e. _type of the object_ | `open` <br> `abstract` | `abstract` |
+
 ***
 Consider the following definition of types A, B, C, and I. Given the use of those types in `main`, answer the following questions:
 1. Predict the output of the execution of the `main` function.
