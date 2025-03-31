@@ -15,6 +15,7 @@
 * _24-03-2025_ - [Lesson 14 - Object declarations (Chap 2.4.2); Boxing and Unboxing (Chap 2.1.4)](#lesson-14)
 * _28-03-2025_ - Lesson 15 - Trab 1 - jdbcRepo - Lab 04
 * _28-03-2025_ - Lesson 16 - Trab 1 - jdbcRepo - Lab 05
+* _31-03-2025_ - [Lesson 17 - 2.2: Abstract and Base Types (Chap 2.2);](#lesson-17)
 
 ***
 
@@ -271,3 +272,58 @@ fun mapFrom(src: T): R = props
 |----|----|---|
 |Value|`int`, `long`, `double`, ...| `Int`, `Long`, `Double`, ...|
 |Reference|`Integer`, `Long`, `Double`, ...| `Int?`, `Long?`, `Double?`, ...|
+
+## <a name="lesson-17">Lesson 17 - 2.2: Abstract and Base Types (Chap 2.2);</a>
+
+* Names **collision** and Member access ambiguity
+* Methods call **resolution**: Fields, Methods, and Virtual Methods.
+* **Override**.
+***
+Consider the following definition of types A, B, C, and I. Given the use of those types in `main`, answer the following questions:
+1. Predict the output of the execution of the `main` function.
+2. What are the differences in resulting output if we remove the `final` keyword from `virtualFoo` in class B?
+3. Keeping the definition of types A, B, C, and I as it is, what would be the result of adding the following implementation in class C:
+   * `public void virtualFoo() { out.println("C"); }`
+4. Provide an equivalent implementation in Kotlin for types A, B, C, and I, with only the method `virtualFoo` to achieve the same result as in question 1. Do not include the static method `foo`.
+
+<table>
+<tr>
+<td>
+
+```java
+interface I { void virtualFoo(); }
+class A {
+    public static void foo() { out.println("A"); }
+    public void virtualFoo(){ out.println("B"); }
+}
+class B extends A implements I {
+    public static void foo() { out.println("B"); }
+    public final void virtualFoo(){ out.println("B"); }
+}
+class C extends B {
+    public static void foo(){ out.println("C"); }
+}
+```
+
+</td>
+<td>
+
+```java
+public static void main(String[] args) {
+    final C c = new C();
+    final A a = c;
+    final B b = c;
+    final I i = c;
+    a.foo();
+    a.virtualFoo();
+    b.foo();
+    b.virtualFoo();
+    c.foo();
+    c.virtualFoo();
+    i.virtualFoo();       
+}
+```
+
+</td>
+</tr>
+</table>
