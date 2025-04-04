@@ -300,7 +300,7 @@ Consider the following definition of types A, B, C, and I. Given the use of thos
 interface I { void virtualFoo(); }
 class A {
     public static void foo() { out.println("A"); }
-    public void virtualFoo(){ out.println("B"); }
+    public void virtualFoo(){ out.println("A"); }
 }
 class B extends A implements I {
     public static void foo() { out.println("B"); }
