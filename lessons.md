@@ -18,9 +18,9 @@
 * _31-03-2025_ - [Lesson 17 - 2.2: Abstract and Base Types (Chap 2.2);](#lesson-17)
 * _04-04-2025_ - Lesson 18 - Trab 1 - jdbcRepo - Lab 06
 * _04-04-2025_ - Lesson 19 - Trab 1 - jdbcRepo - Lab 07
-* _07-04-2023_ - [Lesson 20 -  Bytecode](#aula-20)
-* _11-04-2023_ - [Lesson 21 -  Metaprogramming; Class-File API;](#aula-21)
-* _11-04-2023_ - [Lesson 22 -  NaiveMapper Dynamic](#aula-22)
+* _07-04-2023_ - [Lesson 20 -  Bytecode](#lesson-20)
+* _11-04-2023_ - [Lesson 21 -  Metaprogramming; Class-File API;](#lesson-21)
+* _11-04-2023_ - [Lesson 22 -  NaiveMapper Dynamic](#lesson-22)
 
 
 ***
