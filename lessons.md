@@ -360,6 +360,10 @@ dup                // duplicates the value on top of the stack
 ...                // One load (push) for each parameter of <init> (constructor)
 invokespecial #14  // Method Student."<init>"
 ```
+***
+1. Run `java Foo` in the `lesson20-TPC` folder and observe the output.  
+2. Write the Java equivalent of the `bar` function defined in `Foo.class` from `lesson20-TPC`.  
+3. Test your implementation with the arguments `12` and `19` to ensure it produces the same output as in step 1.
 
 ## <a name="lesson-21">Lesson 21 -  Metaprogramming; Class-File API;</a>
 
