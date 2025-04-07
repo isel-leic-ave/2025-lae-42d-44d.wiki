@@ -361,6 +361,10 @@ dup                // duplicates the value on top of the stack
 ...                // One load (push) for each parameter of <init> (constructor)
 invokespecial #14  // Method Student."<init>"
 ```
+* `invokestatic` - no `this` required
+* `invokespecial` - static dispatch (i.e. non polymorphic)
+* `invokevirtual` - dynamic dispatch (i.e. polymorphic)
+* `invokeinterface` - dynamic dispatch (i.e. polymorphic) for interface methods
 ***
 **Homework**
 1. Run `java Foo` in the `lesson20-TPC` folder and observe the output.  
