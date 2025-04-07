@@ -373,7 +373,32 @@ invokespecial #14  // Method Student."<init>"
 
 ## <a name="lesson-21">Lesson 21 -  Metaprogramming; Class-File API;</a>
 
+```mermaid
+---
+config:
+  theme: mc
+  look: classic
+  layout: dagre
+---
+classDiagram
+direction LR
+    class ClassFile {
+        of() ClassFile
+        build(ClassDesc, Consumer~ClassBuilder~) byte[]
+    }
+    class ClassBuilder {
+        withFlags(int)
+        withField(String, ClassDesc, int, Consumer~FieldBuilder~)
+        withMethod(String, MethodTypeDesc, int, Consumer~MethodBuilder~)
 
+    }
+    class MethodBuilder {
+        withCode(Consumer~CodeBuilder~)
+    }
+    ClassFile ..> ClassBuilder
+    ClassBuilder ..> FieldBuilder
+    ClassBuilder ..> MethodBuilder  
+```
 
 ## <a name="lesson-22">Lesson 22 -  NaiveMapper Dynamic</a>
 
