@@ -291,12 +291,13 @@ fun mapFrom(src: T): R = props
 |**Dynamic** Dispatch <br> i.e. _type of the object_ | `open` <br> `abstract` | `abstract` |
 
 ***
-Consider the following definition of types A, B, C, and I. Given the use of those types in `main`, answer the following questions:
-1. Predict the output of the execution of the `main` function.
-2. What are the differences in resulting output if we remove the `final` keyword from `virtualFoo` in class B?
-3. Keeping the definition of types A, B, C, and I as it is, what would be the result of adding the following implementation in class C:
-   * `public void virtualFoo() { out.println("C"); }`
-4. Provide an equivalent implementation in Kotlin for types A, B, C, and I, with only the method `virtualFoo` to achieve the same result as in question 1. Do not include the static method `foo`.
+**Homework**
+* Consider the following definition of types A, B, C, and I. Given the use of those types in `main`, answer the following questions:
+  1. Predict the output of the execution of the `main` function.
+  2. What are the differences in resulting output if we remove the `final` keyword from `virtualFoo` in class B?
+  3. Keeping the definition of types A, B, C, and I as it is, what would be the result of adding the following implementation in class C:
+     * `public void virtualFoo() { out.println("C"); }`
+  4. Provide an equivalent implementation in Kotlin for types A, B, C, and I, with only the method `virtualFoo` to achieve the same result as in question 1. Do not include the static method `foo`.
 
 <table>
 <tr>
@@ -361,6 +362,7 @@ dup                // duplicates the value on top of the stack
 invokespecial #14  // Method Student."<init>"
 ```
 ***
+**Homework**
 1. Run `java Foo` in the `lesson20-TPC` folder and observe the output.  
 2. Write the Java equivalent of the `bar` function defined in `Foo.class` from `lesson20-TPC`.  
 3. Test your implementation with the arguments `12` and `19` to ensure it produces the same output as in step 1.
