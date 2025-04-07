@@ -16,6 +16,12 @@
 * _28-03-2025_ - Lesson 15 - Trab 1 - jdbcRepo - Lab 04
 * _28-03-2025_ - Lesson 16 - Trab 1 - jdbcRepo - Lab 05
 * _31-03-2025_ - [Lesson 17 - 2.2: Abstract and Base Types (Chap 2.2);](#lesson-17)
+* _04-04-2025_ - Lesson 18 - Trab 1 - jdbcRepo - Lab 06
+* _04-04-2025_ - Lesson 19 - Trab 1 - jdbcRepo - Lab 07
+* _07-04-2023_ - [Lesson 20 -  Bytecode](#aula-20)
+* _11-04-2023_ - [Lesson 21 -  Metaprogramming; Class-File API;](#aula-21)
+* _11-04-2023_ - [Lesson 22 -  NaiveMapper Dynamic](#aula-22)
+
 
 ***
 
@@ -333,3 +339,32 @@ public static void main(String[] args) {
 </td>
 </tr>
 </table>
+
+## <a name="lesson-20">Lesson 20 - bytecode (Chap 5);</a>
+
+* Evaluations Stack
+* Local variables and Arguments
+* Constant Pool
+* 16-bit index into the constant pool
+* Load and store opcodes
+* Shortcut opcode forms
+* Arithmetic
+* Execution Flow
+* **Reference Types** are _instantiated_ in bytecode with:
+  * `new` - _Allocates_ storage on Heap, initializes space and the object's header, and returns the reference to newbie object.
+  * `invokespecial` - Call to class `<init>` method (corresponding to constructor).
+* Instantiating a refence type, e.g. `Student(765134, "Ze Manel")` may produce in bytecode:
+```
+new           #8   // class Student
+dup                // duplicates the value on top of the stack
+...                // One load (push) for each parameter of <init> (constructor)
+invokespecial #14  // Method Student."<init>"
+```
+
+## <a name="lesson-21">Lesson 21 -  Metaprogramming; Class-File API;</a>
+
+
+
+## <a name="lesson-22">Lesson 22 -  NaiveMapper Dynamic</a>
+
+
