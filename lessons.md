@@ -369,7 +369,7 @@ invokespecial #14  // Method Student."<init>"
 
 ## <a name="lesson-21">Lesson 21 -  Metaprogramming; Class-File API;</a>
 
-
+<img src="https://www.mermaidchart.com/raw/d303deca-e777-475d-9d91-85b91893b24d?theme=light&version=v0.1&format=svg">
 
 ## <a name="lesson-22">Lesson 22 -  NaiveMapper Dynamic</a>
 
