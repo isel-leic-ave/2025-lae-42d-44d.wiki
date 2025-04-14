@@ -20,8 +20,9 @@
 * _04-04-2025_ - Lesson 19 - Trab 1 - jdbcRepo - Lab 07
 * _07-04-2023_ - [Lesson 20 -  Bytecode](#lesson-20)
 * _11-04-2023_ - [Lesson 21 -  Metaprogramming; Class-File API;](#lesson-21)
-* _11-04-2023_ - [Lesson 22 -  NaiveMapper Dynamic](#lesson-22)
-
+* _11-04-2025_ - Lesson 22 - Trab 1 - jdbcRepo - Lab 08
+* _14-04-2023_ - [Lesson 23 -  NaiveMapper Dynamic](#lesson-23)
+* _11-04-2025_ - Lesson 24 - Trab 2 - jdbcRepo - Lab 09
 
 ***
 
@@ -400,6 +401,21 @@ direction LR
     ClassBuilder ..> MethodBuilder  
 ```
 
-## <a name="lesson-22">Lesson 22 -  NaiveMapper Dynamic</a>
+## <a name="lesson-23">Lesson 23 -  NaiveMapper Dynamic</a>
+
+* New Dynamic Mapper that suppresses Reflect on:
+  1. Getting properties from source object
+  2. Instantiating the target class
+* Common base interface for `NaiveMapper` and Dynamic Mappers:
+  * `interface Mapper<T> { fun mapFrom(source: Any): T }`
+* **NOTE**:
+  * There is a **single** `NaiveMapper` class using Reflect
+  * There are **different** Mapper classes dynamically generated for each pair `srcKlass to destKlass`
+* Each Dynamic Mapper has a different implementation of `mapFrom`.
+***
+Java Reflect `<interop>` Kotlin Reflect:
+* Annotation `@JvmOverloads` -- Instructs the Kotlin compiler to generate overloads for a function that substitute default parameter values.
+* `javac -parameters` - Generates metadata for reflection on method parameters.
+  * Gradle : `tasks.compileKotlin { kotlinOptions { javaParameters = true } }`
 
 
