@@ -27,6 +27,8 @@
 * _02-05-2025_ - Lesson 25 - Trab 2 - jdbcRepo - Lab 09
 * _05-05-2025_ - Lesson 26 - Trab 2 - jdbcRepo - Lab 09
 * _05-05-2025_ - Lesson 27 - Trab 2 - jdbcRepo - Lab 09
+* _09-05-2025_ - [Lesson 28 - Sequences](#lesson-28)
+* _09-05-2025_ - [Lesson 29 - Lazy processing](#lesson-29)
 
 ***
 
