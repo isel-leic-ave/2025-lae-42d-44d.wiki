@@ -27,8 +27,8 @@
 * _02-05-2025_ - Lesson 25 - Trab 2 - jdbcRepo - Lab 09
 * _05-05-2025_ - Lesson 26 - Trab 2 - jdbcRepo - Lab 09
 * _05-05-2025_ - Lesson 27 - Trab 2 - jdbcRepo - Lab 09
-* _09-05-2025_ - [Lesson 28 - Sequences](#lesson-28)
-* _09-05-2025_ - [Lesson 29 - Lazy processing](#lesson-29)
+* _09-05-2025_ - [Lesson 28 - Sequences and Lazy processing](#lesson-28)
+* _09-05-2025_ - [Lesson 29 - Generators and `yield` operator](#lesson-29)
 
 ***
 
@@ -470,20 +470,14 @@ weatherData
 * **Marble diagrams**:
   * **Time/Data is horizontally** from left to right.
   * **Operations flow vertically**, representing the sequence of operations applied to the data stream
+* Implementing `lazyMap` equivalent to the **lazy** version of `map`
+* Explicit implementation of interface `Iterator`for `lazyMap`
 ***
 * Homework:
   * Implement `lazyDistinct`.
+    * Explicit implementation of interface `Iterator`for `lazyDistinct`
 
-
-## <a name="lesson-29">Lesson 29 - Lazy processing</a>
-
-* Implement `eagerDistinct`.
-* Implementing `lazyMap` equivalent to the **lazy** version of `map`
-* Explicit implementation of interface `Iterator`for `lazyMap`
-* _Exercise_: Implement `lazyDistinct`
-* Explicit implementation of interface `Iterator`for `lazyDistinct`
-
-## <a name="lesson-30">Lesson 30 - Generators and `yield` operator</a>
+## <a name="lesson-29">Lesson 29 - Generators and `yield` operator</a>
 
 * [Generator](https://en.wikipedia.org/wiki/Generator_(computer_programming)):
   * Like a function, but  **instead** of returning a _single value_,  it produces a _sequence of values_.
@@ -492,8 +486,9 @@ weatherData
 * A generator **can remain suspended indefinitely** without being resumed from its caller.
 * [`sequence`](https://kotlinlang.org/docs/sequences.html#from-chunks) - Builds a Sequence lazily _yielding_ values one by one.
 * `suspend fun yield(value: T)` - Yields a value to the `Iterator` being built and **suspends** until the next value is requested.
-* Example: Implementing alternative `suspendDistinct` in 4 lines using the yield.
 ***
+* Homework:
+  * Implementing alternative `suspendDistinct` in 4 lines using the yield.
 **Exercises with lazy sequences:**
 1. `fun <T> Sequence<T>.concat(other: Sequence<T>) = Sequence<T>`
 2. `fun <T : Any?> Sequence<T>.collapse() = Sequence<T>` - merges series of adjacent elements
