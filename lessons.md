@@ -472,7 +472,7 @@ weatherData
   * **Operations flow vertically**, representing the sequence of operations applied to the data stream
 ***
 * Homework:
-  * Implement `eagerDistinct`.
+  * Implement `lazyDistinct`.
 
 
 ## <a name="lesson-29">Lesson 29 - Lazy processing</a>
