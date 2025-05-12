@@ -489,6 +489,6 @@ weatherData
 ***
 Homework -- **Exercises with lazy sequences:**
   1. Implementing alternative `suspendDistinct` in 4 lines using the yield.
-  1. `fun <T> Sequence<T>.lazyConcat(other: Sequence<T>) = Sequence<T>` with explicit implementation of interface `Iterator`
-  1. `fun <T> Sequence<T>.suspendConcat(other: Sequence<T>) = Sequence<T>` using `yield`
-  1. `fun <T : Any?> Sequence<T>.collapse() = Sequence<T>` - merges series of adjacent elements
+  1. `fun <T> Sequence<T>.lazyConcat(other: Sequence<T>): Sequence<T>` with explicit implementation of interface `Iterator`
+  1. `fun <T> Sequence<T>.suspendConcat(other: Sequence<T>): Sequence<T>` using `yield`
+  1. `fun <T : Any?> Sequence<T>.collapse(): Sequence<T>` - merges series of adjacent elements
