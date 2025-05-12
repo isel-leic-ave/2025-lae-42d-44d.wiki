@@ -29,6 +29,7 @@
 * _05-05-2025_ - Lesson 27 - Trab 2 - jdbcRepo - Lab 09
 * _09-05-2025_ - [Lesson 28 - Sequences and Lazy processing](#lesson-28)
 * _09-05-2025_ - [Lesson 29 - Generators and `yield` operator](#lesson-29)
+* _12-05-2025_ - [Lesson 30 - Exercises Sequences and Generators](#lesson-30)
 
 ***
 
@@ -492,3 +493,7 @@ Homework -- **Exercises with lazy sequences:**
   1. `fun <T> Sequence<T>.lazyConcat(other: Sequence<T>): Sequence<T>` with explicit implementation of interface `Iterator`
   1. `fun <T> Sequence<T>.suspendConcat(other: Sequence<T>): Sequence<T>` using `yield`
   1. `fun <T : Any?> Sequence<T>.collapse(): Sequence<T>` - merges series of adjacent elements
+
+## <a name="lesson-30">Lesson 30 - Exercises Sequences and Generators</a>
+
+* Exercises Sequences and Generators
