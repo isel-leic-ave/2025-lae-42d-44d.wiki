@@ -487,7 +487,7 @@ weatherData
 * [`sequence`](https://kotlinlang.org/docs/sequences.html#from-chunks) - Builds a Sequence lazily _yielding_ values one by one.
 * `suspend fun yield(value: T)` - Yields a value to the `Iterator` being built and **suspends** until the next value is requested.
 ***
-* Homework -- **Exercises with lazy sequences:**
+Homework -- **Exercises with lazy sequences:**
   1. Implementing alternative `suspendDistinct` in 4 lines using the yield.
   1. `fun <T> Sequence<T>.lazyConcat(other: Sequence<T>) = Sequence<T>` with explicit implementation of interface `Iterator`
   1. `fun <T> Sequence<T>.suspendConcat(other: Sequence<T>) = Sequence<T>` using `yield`
