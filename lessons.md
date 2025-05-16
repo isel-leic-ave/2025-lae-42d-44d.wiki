@@ -30,6 +30,7 @@
 * _09-05-2025_ - [Lesson 28 - Sequences and Lazy processing](#lesson-28)
 * _09-05-2025_ - [Lesson 29 - Generators and `yield` operator](#lesson-29)
 * _12-05-2025_ - [Lesson 30 - Exercises Sequences and Generators](#lesson-30)
+* _16-05-2025_ - [Lesson 31 - Exercises Sequences and Generators](#lesson-30)
 
 ***
 
@@ -497,3 +498,37 @@ Homework -- **Exercises with lazy sequences:**
 ## <a name="lesson-30">Lesson 30 - Exercises Sequences and Generators</a>
 
 * Exercises Sequences and Generators
+
+## <a name="lesson-31">Lesson 31 - Exercises Sequences and Generators</a>
+
+* Write an extension function `suspZip` for `Sequence<T>` that combines the receiver sequence with another sequence (`other`) into a new `Sequence<V>`. 
+* The combination must be done element-wise using the provided `transform` function.
+
+```kotlin
+fun <T, R, V> Sequence<T>.suspZip(
+    other: Sequence<R>,
+    transform: (a: T, b: R) -> V
+): Sequence<V>
+```
+
+* The resulting sequence must be **lazy** (like `zip`) and should **terminate when either input sequence runs out of elements**.
+* The function should not materialize the sequences in memory (i.e. do not convert to lists/arrays).
+* This function is **not suspendable**, despite the name
+
+```kotlin
+val numbers = sequenceOf(1, 2, 3)
+val letters = sequenceOf("a", "b", "c", "d")
+
+val zipped = numbers.suspZip(letters) { num, letter -> "$num-$letter" }
+println(zipped.toList()) // Output: [1-a, 2-b, 3-c]
+```
+
+## <a name="lesson-32">Lesson 32 - Deconstructing yield and Suspend Functions</a>
+
+* `Continuation<T>`
+* `resumeWith(result: Result<Unit>)`
+* Suspension points and State Machine
+* Example cast `fetchSuspend(String)` in `fetchCps(url: String, onComplete: Continuation<String>): Any` 
+* Example cast `fetchCps(url: String, onComplete: Continuation<String>): Any` to:
+  * `suspend (String) -> String`
+
