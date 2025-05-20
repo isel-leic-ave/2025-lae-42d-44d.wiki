@@ -3,6 +3,15 @@
 * [Evaluation _em português_](evaluation)
 * [Bibliography and Tools](bibliography)
 
+## Past Exams
+
+* [Second of 2022](LAE-2022-2_epoca_recurso.pdf)
+* [First of 2022](LAE-2022-2_epoca_regular.pdf)
+* [Second of 2023](LAE-2023-2_epoca_recurso.pdf)
+* [First of 2023](LAE-2023-2_epoca_regular.pdf)
+* [Second of 2024](LAE-2024_epoca_recurso.pdf)
+* [First of 2024](LAE-2024_epoca_regular.pdf)
+
 ## Important DEADLINES
 
 The first assignment, [jsonoy](https://github.com/isel-leic-ave/jsonoy/), is an
